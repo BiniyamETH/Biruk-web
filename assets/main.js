@@ -39,6 +39,30 @@
   });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
+  /* ---------- home hero 3D tilt (desktop pointer only) ---------- */
+  var tilt = document.querySelector('.hero-3d');
+  var hero = tilt && tilt.closest('.hero');
+  if (tilt && hero && !reduce && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 941px)').matches) {
+    var raf = 0, px = 0, py = 0;
+    var apply = function () {
+      raf = 0;
+      tilt.style.setProperty('--ry', (-10 + px * 14).toFixed(2) + 'deg');
+      tilt.style.setProperty('--rx', (5 - py * 10).toFixed(2) + 'deg');
+    };
+    hero.addEventListener('pointermove', function (e) {
+      var r = tilt.getBoundingClientRect();
+      px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width)));
+      py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height)));
+      tilt.classList.add('tracking');
+      if (!raf) { raf = requestAnimationFrame(apply); }
+    });
+    hero.addEventListener('pointerleave', function () {
+      tilt.classList.remove('tracking');
+      tilt.style.removeProperty('--ry');
+      tilt.style.removeProperty('--rx');
+    });
+  }
+
   /* ---------- contact form (Web3Forms) — only present on contact.html ----------
      Get a free access key at https://web3forms.com (just needs your email)
      and paste it below — submissions get emailed straight to that inbox.

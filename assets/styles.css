@@ -827,3 +827,20 @@
     .footgrid ul a,.footbar a,.pagenav a{display:inline-block;padding:.45rem 0}
     .footbar .legal{gap:1.2rem}
   }
+
+/* ---------- home hero 3D ---------- */
+.hero-3d{position:relative;transform:perspective(1600px) rotateY(var(--ry,-10deg)) rotateX(var(--rx,5deg));transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.hero-3d.tracking{transition:transform .15s ease-out}
+.hero-3d>img{transform:translateZ(0)}
+.hero-3d::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;transform:translateZ(2px);
+  background:linear-gradient(calc(115deg + var(--ry,-10deg) * 2),rgba(255,255,255,.13),rgba(255,255,255,0) 42%)}
+.hero-3d .dash-live{translate:0 0 70px}
+.hero-3d .dash-alert{translate:0 0 50px}
+@media(max-width:940px){.hero-3d{--ry:-6deg;--rx:4deg}.hero-3d .dash-live{translate:0 0 40px}.hero-3d .dash-alert{translate:0 0 30px}}
+@media(prefers-reduced-motion:reduce){.hero-3d{transition:none}}
+/* ---------- mobile readability & tap targets ---------- */
+@media(max-width:560px){
+  .nav .btn.tiny,.nav-toggle{min-height:42px}
+  .spec span,.proof-strip span{font-size:.7rem;letter-spacing:.06em}
+  .dash-live,.dash-alert{font-size:.68rem}
+}
