@@ -886,3 +886,22 @@ details.faq[open] p{animation:faqIn .4s cubic-bezier(.2,.7,.2,1)}
   .float-wa::before{animation:none}
 }
 .js .reveal.in{transition:opacity .5s ease,transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+
+/* ---------- performance: cheaper pulse for everyone ---------- */
+.float-wa::before{box-shadow:none;border:2px solid rgba(232,197,121,.55);animation:waRing 3.2s ease-out 2s infinite;will-change:transform,opacity}
+@keyframes waRing{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.35);opacity:0}}
+/* skip layout/paint of off-screen home sections until they approach the viewport */
+.home-page main>section:not(:first-of-type){content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* ---------- lite mode: old phones, slow networks, Data Saver ---------- */
+.lite header.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,12,22,.97)}
+.lite .hero::before,.lite .dash-live,.lite .dash-alert,.lite .dash-note,.lite .marquee-track,.lite .float-wa::before{animation:none}
+.lite .float-wa::before{display:none}
+.lite .dash-chart .line{animation:none;stroke-dashoffset:0}
+.lite .hero-3d{transform:none;transform-style:flat;will-change:auto;transition:none}
+.lite .hero-3d::after{display:none}
+.lite .hero-3d .dash-live,.lite .hero-3d .dash-alert{translate:none}
+.lite .dashboard-shot{filter:none}
+.lite .js .hero h1 .gold,.lite.js .hero h1 .gold{animation:none;background:none;color:var(--gold);-webkit-background-clip:border-box;background-clip:border-box}
+.lite .btn::after{display:none}
+.lite .card:hover,.lite .feature-card:hover,.lite .story-card:hover{box-shadow:none}
+.mark picture{display:block;flex:none}

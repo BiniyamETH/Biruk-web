@@ -4,6 +4,7 @@
   if (y) { y.textContent = new Date().getFullYear(); }
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lite = document.documentElement.classList.contains('lite');
 
   /* ---------- mobile menu ---------- */
   var navToggle = document.getElementById('navToggle');
@@ -63,7 +64,7 @@
   });
 
   /* scroll progress bar */
-  if (!reduce) {
+  if (!reduce && !lite) {
     var bar = document.createElement('div');
     bar.className = 'scroll-progress';
     bar.setAttribute('aria-hidden', 'true');
@@ -81,7 +82,7 @@
   /* ---------- home hero 3D tilt (desktop pointer only) ---------- */
   var tilt = document.querySelector('.hero-3d');
   var hero = tilt && tilt.closest('.hero');
-  if (tilt && hero && !reduce && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 941px)').matches) {
+  if (tilt && hero && !reduce && !lite && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 941px)').matches) {
     var raf = 0, px = 0, py = 0;
     var apply = function () {
       raf = 0;
