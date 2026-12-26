@@ -1,22 +1,28 @@
+// Checks the exported site in out/: every local link, asset and #anchor must resolve.
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.resolve(__dirname, '..');
-const dirs = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(root, d.name, 'index.html'))).map(d => d.name);
-const pages = ['index.html', ...dirs.map(d => `${d}/index.html`)];
-const errors = [];
-for (const page of pages) {
-  const html = fs.readFileSync(path.join(root, page), 'utf8');
-  for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
-    const url = match[1];
-    const target = path.join(root, url, url.endsWith('/') ? 'index.html' : '');
-    if (!fs.existsSync(target)) errors.push(`${page}: missing ${url}`);
-  }
-  for (const match of html.matchAll(/href="(\/[^"]*|#[^"]+)"/g)) {
-    const [url, id] = match[1].split('#');
-    if (!id) continue;
-    const target = url ? path.join(root, url, url.endsWith('/') ? 'index.html' : '') : path.join(root, page);
-    if (fs.existsSync(target) && !fs.readFileSync(target, 'utf8').includes(`id="${id}"`)) errors.push(`${page}: missing anchor ${match[1]}`);
+const root = path.resolve(__dirname, '..', 'out');
+if (!fs.existsSync(root)) {
+  console.error('out/ not found. Run "npm run build" first.');
+  process.exit(1);
+}
+const pages = fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html'));
+const html = new Map(pages.map((p) => [p, fs.readFileSync(path.join(root, p), 'utf8')]));
+const toFile = (url) =>
+  path.normalize(path.join(url, url.endsWith('/') ? 'index.html' : '')).replace(/^[\\/]/, '');
+const errors = new Set();
+for (const [page, source] of html) {
+  for (const [, raw] of source.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
+    if (raw.startsWith('//')) continue;
+    const [beforeHash, id] = raw.split('#');
+    const url = beforeHash.split('?')[0];
+    const file = url ? toFile(url) : page;
+    if (!fs.existsSync(path.join(root, file))) errors.add(`${page}: missing ${raw}`);
+    else if (id && html.has(file) && !html.get(file).includes(`id="${id}"`))
+      errors.add(`${page}: missing anchor ${raw}`);
   }
 }
-if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
-else console.log(`Checked ${pages.length} pages: local links, assets, and anchors resolve.`);
+if (errors.size) {
+  console.error([...errors].join('\n'));
+  process.exitCode = 1;
+} else console.log(`Checked ${pages.length} pages: local links, assets, and anchors resolve.`);

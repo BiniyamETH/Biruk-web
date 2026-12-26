@@ -1,0 +1,208 @@
+import type { ServicePage } from './types';
+
+export const services: ServicePage[] = [
+  {
+    section: 'services',
+    slug: 'local-seo',
+    title: 'Toronto Local SEO Services | Velora',
+    description:
+      'Find out which local searches lead to your business, improve service pages and track whether visitors contact you or ask for directions.',
+    name: 'Local SEO',
+    linkLabel: 'Local SEO',
+    eyebrow: 'Local SEO · Toronto & GTA',
+    heading: 'Local SEO for Toronto businesses',
+    lead: 'When someone searches for a service nearby, your page should answer three questions quickly. Do you offer it? Do you serve their area? How can they reach you?',
+    body: {
+      heading: 'Start with one service and one action',
+      text: 'We can compare search queries with the pages people land on, review your public business details and check which pages Google can access. For a shop, the next action might be a call. For a contractor, it might be a request for a site visit.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'websites',
+    slug: 'redesign',
+    title: 'Website Redesign Services Toronto | Velora',
+    description:
+      'Refresh a hard-to-use website while protecting useful page addresses, customer forms and the content people already find through search.',
+    name: 'Website redesign',
+    linkLabel: 'Website redesign',
+    eyebrow: 'Website redesign · Toronto & GTA',
+    heading: 'Redesign the parts of your site that slow people down',
+    lead: 'A redesign starts with what customers already use. If a service page brings in enquiries, we want to understand why before changing its layout or address.',
+    body: {
+      heading: 'Keep working links working',
+      text: 'We can list the pages worth keeping, map changed addresses to their new destinations and test important forms on the replacement site. Before launch, compare the old and new mobile experience using the same task, such as asking for a quote.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'websites',
+    slug: 'product-catalogues',
+    title: 'Product Catalogue Website Development | Velora',
+    description:
+      'Help buyers filter products by size, model or use, compare specifications and send an enquiry with the exact item attached.',
+    name: 'Product catalogues',
+    linkLabel: 'Product catalogues',
+    eyebrow: 'Product catalogues · Toronto & GTA',
+    heading: 'A product catalogue customers can search',
+    lead: 'A list of 200 products becomes easier to browse when buyers can narrow it to the five that fit their needs. We start with the questions your sales staff use to narrow a selection.',
+    body: {
+      heading: 'Choose filters that change the decision',
+      text: 'For a pump, a buyer might compare capacity and power source. For furniture, dimensions and finish matter more. Each product can carry its own model reference into the enquiry form so your team knows exactly which item prompted the question.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'booking',
+    title: 'Custom Appointment Booking Systems | Velora',
+    description:
+      'Choose between appointment requests and confirmed slots, set staff availability and give customers a clear booking response.',
+    name: 'Booking systems',
+    linkLabel: 'Booking systems',
+    eyebrow: 'Booking systems · Toronto & GTA',
+    heading: 'Appointment booking that fits your schedule',
+    lead: 'A consultation might always take 30 minutes. A repair may take an hour or a day. Your booking system should reflect how confidently your staff can promise a start time.',
+    body: {
+      heading: 'Decide who confirms a booking',
+      text: 'For fixed appointments, show available slots and reserve the chosen one. For variable work, collect a preferred time and let staff approve it. Each message should tell the customer whether the appointment is confirmed or still awaiting review.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'estimators',
+    title: 'Online Quote Calculator Development | Velora',
+    description:
+      'Give customers a useful price range with a custom estimator that accounts for options, quantities and work that needs an inspection.',
+    name: 'Quote calculators',
+    linkLabel: 'Quote calculators',
+    eyebrow: 'Quote calculators · Toronto & GTA',
+    heading: 'Let customers explore a price before they call',
+    lead: 'A useful estimate explains why a price changes. We can turn your pricing rules into a calculator that shows how a selected service, quantity or material affects the total.',
+    body: {
+      heading: 'Handle exceptions honestly',
+      text: 'If two options can’t be combined, the form can explain why. If the final price depends on an inspection, show a range and describe what could change it. Send the selected options with the enquiry so staff can review the same calculation.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'inventory',
+    title: 'Inventory Software for Toronto Businesses | Velora',
+    description:
+      'Track stock receipts, sales and transfers across locations with a custom inventory system that keeps a history of each change.',
+    name: 'Inventory software',
+    linkLabel: 'Inventory software',
+    eyebrow: 'Inventory software · Toronto & GTA',
+    heading: 'Know where your stock went',
+    lead: 'A stock count tells you how many units are left. A movement history lets you trace the delivery, sale or correction that changed the count. That’s where we start when designing inventory software.',
+    body: {
+      heading: 'Follow a transfer between locations',
+      text: 'Moving six units from a warehouse to a shop should reduce one balance and increase the other. Staff can check both locations before promising a pickup, while the owner can review transfers and investigate any difference during a count.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'crm',
+    title: 'Custom CRM Development in Toronto | Velora',
+    description:
+      'Organise customer conversations, assign sales leads and keep the next follow-up visible with a CRM designed for your team.',
+    name: 'Custom CRM',
+    linkLabel: 'Custom CRM',
+    eyebrow: 'Custom CRM · Toronto & GTA',
+    heading: 'Keep track of who needs a reply',
+    lead: 'An enquiry can arrive by phone, email or a website form. When the next person picks it up, they need to know what the customer asked for and what someone already promised.',
+    body: {
+      heading: 'Give every open enquiry an owner',
+      text: 'A customer record can show the last conversation, the assigned person and the next action. A morning view of overdue follow-ups helps staff plan calls without reading through every email in a shared inbox.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'dashboards',
+    title: 'Business Dashboard Development Toronto | Velora',
+    description:
+      'Bring sales, outstanding quotes and daily workload into a dashboard that shows owners where a decision is needed.',
+    name: 'Dashboards',
+    linkLabel: 'Dashboards',
+    eyebrow: 'Dashboards · Toronto & GTA',
+    heading: 'See what needs your attention today',
+    lead: 'A busy day can look profitable until you notice that half the invoices are still unpaid. A useful dashboard separates work completed, money collected and balances outstanding.',
+    body: {
+      heading: 'Make every total explainable',
+      text: 'Choose a date range and open the records behind a figure. For example, selecting outstanding quotes could show the amount, customer and date of the last conversation. That gives the team a list they can act on before closing time.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'staff-portals',
+    title: 'Custom Staff Portal Development | Velora',
+    description:
+      'Give employees a shared place to view assignments, update job status and pass unfinished work to the next shift.',
+    name: 'Staff portals',
+    linkLabel: 'Staff portals',
+    eyebrow: 'Staff portals · Toronto & GTA',
+    heading: 'A staff portal for the handover between shifts',
+    lead: 'When work changes hands, a short note can matter as much as the job status. A staff portal can keep the latest update beside the assignment so the next person knows where to begin.',
+    body: {
+      heading: 'Design each view around a role',
+      text: 'A technician might see assigned jobs and a place to record progress. A supervisor may need a schedule for the whole team and a list of unassigned tasks. We map those differences before deciding what appears on each screen.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'client-portals',
+    title: 'Customer Portal Development Toronto | Velora',
+    description:
+      'Let clients check project progress, review shared documents and respond to approval requests from a dedicated customer portal.',
+    name: 'Client portals',
+    linkLabel: 'Client portals',
+    eyebrow: 'Client portals · Toronto & GTA',
+    heading: 'Give clients a place to check progress',
+    lead: 'Customers often send a quick email because they’ve lost the latest attachment or can’t remember what comes next. A project page can bring the current file, next milestone and outstanding questions together.',
+    body: {
+      heading: 'Make approvals easy to follow',
+      text: 'When a new version is ready, show which item needs review and what changed. Record the response against that version. Your team can then see whether the customer approved the latest draft or commented on an earlier one.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'software',
+    slug: 'loyalty',
+    title: 'Digital Loyalty Card Development | Velora',
+    description:
+      'Design a QR loyalty card with clear earning rules, a customer points balance and a simple redemption process for staff.',
+    name: 'Loyalty cards',
+    linkLabel: 'Loyalty cards',
+    eyebrow: 'Loyalty cards · Toronto & GTA',
+    heading: 'A digital loyalty card your staff can explain',
+    lead: 'A regular customer should be able to see what they’ve earned and how close they are to the next reward. We start by defining what qualifies, how returns affect points and when a reward can be used.',
+    body: {
+      heading: 'Walk through a redemption',
+      text: 'A cashier scans the customer’s card, checks the available reward and confirms its use. The balance updates and the transaction appears in the account history. A manager can refer to that entry if the customer asks about a missing reward.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+  {
+    section: 'automation',
+    slug: 'api-integration',
+    title: 'API Integration Services in Toronto | Velora',
+    description:
+      'Connect forms, calendars and business software through APIs, with clear rules for duplicate entries, failed updates and retries.',
+    name: 'API integration',
+    linkLabel: 'API integration',
+    eyebrow: 'API integration · Toronto & GTA',
+    heading: 'Connect the tools your team already uses',
+    lead: 'A booking form and a calendar may store the same appointment in different ways. We check which information each tool accepts and decide where staff should make changes.',
+    body: {
+      heading: 'Plan for a cancelled appointment',
+      text: 'If a staff member cancels a booking, the calendar needs to release the time. The integration can match the original record, update its status and flag a failed change for follow-up. We check the available API features before promising a connection.',
+      cta: { href: '/contact/', label: 'Get a free quote' },
+    },
+  },
+];
